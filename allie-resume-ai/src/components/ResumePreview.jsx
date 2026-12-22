@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ResumePreview.css";
 
-const ResumePreview = ({ resumeData }) => {
+const ResumePreview = ({ resumeData, onClear }) => {
   const [toastMessage, setToastMessage] = useState("");
   const [savedResumes, setSavedResumes] = useState([]);
   const resumeRef = useRef();
@@ -22,8 +22,7 @@ const ResumePreview = ({ resumeData }) => {
   };
 
   const handleClearClick = () => {
-    localStorage.removeItem("resumeData");
-    setToast("🧹 Resume cleared");
+    onClear?.();
     navigate("/form", { state: { reset: true } });
   };
 
@@ -46,7 +45,15 @@ const ResumePreview = ({ resumeData }) => {
       jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
     };
 
-    window.html2pdf().set(opt).from(element).save();
+    if (!window.html2pdf) {
+      setToast("The PDF tool didn't load. Use Print, then Save as PDF.");
+      return;
+    }
+    const restore = () => {
+      element.style.width = "";
+      element.style.height = "";
+    };
+    window.html2pdf().set(opt).from(element).save().then(restore, restore);
   };
 
   const handleSaveVersion = () => {
@@ -94,7 +101,13 @@ const ResumePreview = ({ resumeData }) => {
     setToast("🧼 All saved versions deleted");
   };
 
-  if (!resumeData) return <p>No data to preview.</p>;
+  if (!resumeData)
+    return (
+      <div className="resume-preview-empty">
+        <p>No resume yet.</p>
+        <button onClick={() => navigate("/form")}>Start building</button>
+      </div>
+    );
 
   const { name, phone, email, jobTitle, sections } = resumeData;
 
@@ -129,6 +142,7 @@ const ResumePreview = ({ resumeData }) => {
       </div>
 
       <div className="resume-controls">
+        <button onClick={() => navigate("/form")}>Edit</button>
         <button onClick={handleClearClick}>Clear Resume</button>
         <button onClick={handlePrint}>Print</button>
         <button onClick={handleDownloadPDF}>Download PDF</button>
@@ -145,7 +159,7 @@ const ResumePreview = ({ resumeData }) => {
                 <p><strong>{r.data.name}</strong> – {r.data.jobTitle}</p>
                 <ul>
                   {r.data.sections?.slice(0, 2).map((sec, idx) => (
-                    <li key={idx}><em>{sec.title}</em>: {sec.content.slice(0, 50)}...</li>
+                    <li key={idx}><em>{sec.title}</em>: {(sec.content || "").slice(0, 50)}...</li>
                   ))}
                 </ul>
                 <button onClick={() => handleLoadVersion(r)}>Load</button>

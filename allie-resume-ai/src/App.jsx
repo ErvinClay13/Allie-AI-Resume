@@ -5,19 +5,14 @@ import ResumeForm from "./components/ResumeForm";
 import ResumePreview from "./components/ResumePreview";
 
 function App() {
-  const [resumeData, setResumeData] = useState(null);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("resumeData");
-    if (saved) {
-      const useDraft = window.confirm("Load saved resume draft?");
-      if (useDraft) {
-        setResumeData(JSON.parse(saved));
-      } else {
-        localStorage.removeItem("resumeData");
-      }
+  // The last draft comes back automatically; "Clear Resume" on the preview starts over.
+  const [resumeData, setResumeData] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("resumeData")) || null;
+    } catch {
+      return null;
     }
-  }, []);
+  });
 
   useEffect(() => {
     if (resumeData) {
@@ -28,13 +23,12 @@ function App() {
   const handleClearResume = () => {
     localStorage.removeItem("resumeData");
     setResumeData(null);
-    window.location.href = "/";
   };
 
   return (
     <Routes>
       <Route path="/" element={<SplashScreen />} />
-      <Route path="/form" element={<ResumeForm onGenerate={setResumeData} />} />
+      <Route path="/form" element={<ResumeForm resumeData={resumeData} onGenerate={setResumeData} />} />
       <Route
         path="/resume-preview"
         element={<ResumePreview resumeData={resumeData} onClear={handleClearResume} />}

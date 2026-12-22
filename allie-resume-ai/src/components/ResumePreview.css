@@ -103,3 +103,8 @@
   margin-top: 12px;
   color: red;
 }
+
+.resume-preview-empty {
+  text-align: center;
+  padding: 60px 20px;
+}

@@ -25,6 +25,8 @@
   border-radius: 6px;
   border: 1px solid #ccc;
   font-size: 16px;
+  font-family: inherit;
+  box-sizing: border-box;
 }
 
 .resume-form-container button {
@@ -70,4 +72,89 @@
 .editBoxSection h3 {
   margin-bottom: 8px;
   color: #e3adf5;
+}
+
+/* Upgrade: labels, section tools and Allie states */
+.resume-form-container button.primary {
+  margin-top: 10px;
+  background-color: #9b4dca;
+  font-weight: 600;
+}
+
+.resume-form-container button.secondary {
+  background-color: #fff;
+  color: #7a3fa0;
+  border: 1px solid #d9b8ea;
+}
+
+.resume-form-container button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.field-label {
+  margin-top: 6px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-label span {
+  font-weight: 400;
+  font-size: 14px;
+  color: #666;
+}
+
+.section-adders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.resume-form-container button.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #7a3fa0;
+  border: 1px solid #d9b8ea;
+  font-size: 14px;
+}
+
+.section-top {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.resume-form-container button.icon-btn {
+  padding: 6px 12px;
+  background-color: #f1e2f8;
+  color: #7a3fa0;
+}
+
+.section-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.section-actions button:first-child {
+  background-color: #9b4dca;
+}
+
+.section-error {
+  margin: 6px 0 0;
+  color: #b3261e;
+  font-size: 14px;
+}
+
+.editBoxSection p {
+  white-space: pre-wrap;
+}
+
+.editBox-empty {
+  text-align: center;
+  color: #666;
 }
