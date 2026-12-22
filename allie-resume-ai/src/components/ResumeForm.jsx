@@ -58,8 +58,7 @@ const ResumeForm = ({ resumeData, onGenerate }) => {
 
   // Save as you type, so a refresh or a closed tab doesn't lose anything.
   useEffect(() => {
-    const t = setTimeout(() => onGenerate({ ...formData, sections }), 400);
-    return () => clearTimeout(t);
+    onGenerate({ ...formData, sections });
   }, [formData, sections, onGenerate]);
 
   useEffect(() => {
