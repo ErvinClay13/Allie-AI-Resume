@@ -1,0 +1,6 @@
+# Editor backups and secrets
+.history/
+.env
+.env.*
+!.env.example
+node_modules/
